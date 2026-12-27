@@ -6,6 +6,7 @@ BLD_DIR = obj
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -pedantic
+DEPFLAGS = -MMD -MP
 RM = rm -rf
 INCLUDES = -I$(INC_DIR)
 
@@ -15,16 +16,20 @@ SOURCES = $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(BLD_DIR)/%.o,$(SOURCES))
 
+DEPS = $(OBJS:.o=.d)
+
 all: $(NAME)
 
 $(BLD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BLD_DIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(DEPFLAGS) $(INCLUDES) -c $< -o $@
 
 $(BLD_DIR):
 	mkdir -p $(BLD_DIR)
 
 $(NAME): $(OBJS)
 	$(CXX) $(OBJS) $(INCLUDES) -o $(NAME)
+
+-include $(DEPS)
 
 clean:
 	@$(RM) $(BLD_DIR)

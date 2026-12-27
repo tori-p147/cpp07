@@ -3,13 +3,10 @@
 template <typename T>
 size_t Array<T>::size() const
 {
-	size_t size = 0;
-	if (_elements)
-	{
-		while (_elements[size])
-			size++;
-	}
-	return size;
+	size_t i = 0;
+	while (_elements[i])
+		i++;
+	return i;
 }
 
 template <typename T>
@@ -27,17 +24,19 @@ Array<T>::Array(unsigned int n)
 }
 
 template <typename T>
+Array<T>::~Array()
+{
+	delete[]_elements;
+}
+
+template <typename T>
 Array<T>::Array(const Array<T> &src)
 {
 	std::cout << "Copy constructor" << std::endl;
 	_length = src._length;
-	unsigned int src_size = src.size();
-	if (src_size > 0)
-	{
-		_elements = new T[src_size];
-		for (unsigned int i = 0; i < src_size; i++)
-			_elements[i] = src._elements[i];
-	}
+	_elements = new T[_length];
+	for (unsigned int i = 0; i < _length; ++i)
+		_elements[i] = src._elements[i];
 }
 
 template <typename T>
