@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <ctime>
 
 template <typename T>
 class Array
@@ -11,11 +12,12 @@ class Array
 public:
 	Array();
 	~Array();
-	Array(unsigned int n);
+	explicit Array(unsigned int n);
 	Array(const Array<T> &src);
 	Array<T> &operator=(const Array<T> &src);
 	T &operator[](size_t idx);
-	size_t size() const;
+	const T &operator[](size_t idx) const;
+	unsigned int size() const;
 
 private:
 	T *_elements;

@@ -1,26 +1,30 @@
 #include "Array.hpp"
 
 template <typename T>
-size_t Array<T>::size() const
+unsigned int Array<T>::size() const
 {
-	size_t i = 0;
-	while (_elements[i])
-		i++;
-	return i;
+	return _length;
 }
 
 template <typename T>
-Array<T>::Array()
+Array<T>::Array() : _elements(NULL), _length(0) {}
+
+template <typename T>
+Array<T>::Array(unsigned int n) : _elements(new T[n]), _length(n) {}
+
+template <typename T>
+T &Array<T>::operator[](size_t idx)
 {
-	_elements = NULL;
-	_length = 0;
+	if (idx >= _length)
+		throw std::out_of_range("Index is out of bounds");
+	return _elements[idx];
 }
 
 template <typename T>
-Array<T>::Array(unsigned int n)
-{
-	_elements = new T[n];
-	_length = n;
+const T &Array<T>::operator[](size_t idx) const {
+	if (idx >= _length)
+		throw std::out_of_range("Index is out of bounds");
+	return _elements[idx];
 }
 
 template <typename T>
@@ -30,30 +34,22 @@ Array<T>::~Array()
 }
 
 template <typename T>
-Array<T>::Array(const Array<T> &src)
+Array<T>::Array(const Array &src) : _elements(new T[src._length]), _length(src._length)
 {
 	std::cout << "Copy constructor" << std::endl;
-	_length = src._length;
-	_elements = new T[_length];
 	for (unsigned int i = 0; i < _length; ++i)
 		_elements[i] = src._elements[i];
 }
 
 template <typename T>
-Array<T> &Array<T>::operator=(const Array<T> &src)
+Array<T> &Array<T>::operator=(const Array &src)
 {
-	std::cout << "Assign constructor" << std::endl;
+	std::cout << "Assign operator" << std::endl;
 	if (this != &src) {
 		_length = src._length;
-		_elements = src._elements;
+		_elements = new T[_length];
+		for (unsigned int i = 0; i < _length; ++i)
+			_elements[i] = src._elements[i];
 	}
 	return *this;
-}
-
-template <typename T>
-T &Array<T>::operator[](size_t idx)
-{
-	if (idx < 0 || idx >= _length)
-		throw std::out_of_range("Index is out of bounds");
-	return _elements[idx];
 }
